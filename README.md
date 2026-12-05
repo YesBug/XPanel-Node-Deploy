@@ -1,0 +1,43 @@
+# XPanel Node Deploy
+
+使用一条命令在独立 Linux VPS 上部署 XPanel 托管节点。安装器启动 Xboard-Node 和 Cloudflare DDNS，让节点由现有 XPanel 面板配置和管理。
+
+## 一条命令部署
+
+在节点 VPS 的交互式终端运行
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/YesBug/XPanel-Node-Deploy/main/deploy-node.sh | sudo bash
+```
+
+脚本会交互询问面板地址、托管机器 ID 和 Token、节点域名与 Cloudflare DNS API Token。Token 输入会隐藏。
+
+全新 Ubuntu 或 Debian 服务器上，如果尚未安装 Docker，脚本会通过 Docker 官方 APT 软件源安装 Docker Engine 与 Compose 插件。其他 Linux 发行版需预先安装 Docker Engine 和 Compose 插件。已安装 Docker 的服务器也需有 Compose 插件。
+
+## 运行前准备
+
+1. 在 XPanel 后台创建并启用「节点机器托管」，记下机器 ID 与专属 Token。
+2. 在「节点管理」创建节点并绑定对应托管机器，配置协议、连接域名、监听端口及证书参数。
+3. 把节点权限组关联到可用套餐。
+4. 准备具有 Cloudflare Zone DNS Edit 权限的 API Token，并为每台节点使用独立域名。
+5. 在 VPS 云安全组及主机防火墙开放后台节点配置所需的 TCP/UDP 端口。
+
+XPanel 面板需能被节点 VPS 访问。节点域名使用 Cloudflare DNS only。安装脚本默认配置 Xray 核心并维护 IPv4 A 记录。
+
+## 部署后检查
+
+```bash
+cd /opt/xpanel-node
+sudo docker compose ps
+sudo docker compose logs --tail=100 node ddns
+```
+
+Cloudflare A 记录应指向节点 VPS 的公网 IPv4，后台应显示托管机器心跳和节点状态。使用有效套餐账号测试订阅连接及流量上报。
+
+凭据保存在 /opt/xpanel-node/compose.yaml，文件权限为 600。再次运行相同安装命令会复用该配置、拉取镜像并更新容器。
+
+需要使用 Xboard-Node sing-box 核心时，可把 Compose 配置中的 KERNEL_TYPE: xray 改成 KERNEL_TYPE: singbox，然后执行 sudo docker compose up -d。实际可用协议依所选核心及面板下发配置而定。
+
+## 许可
+
+Apache License 2.0，见 [LICENSE](LICENSE)。
