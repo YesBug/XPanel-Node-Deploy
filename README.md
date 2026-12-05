@@ -34,6 +34,8 @@ sudo docker compose logs --tail=100 node ddns
 
 Cloudflare A 记录应指向节点 VPS 的公网 IPv4，后台应显示托管机器心跳和节点状态。使用有效套餐账号测试订阅连接及流量上报。
 
+如果 `node` 日志持续出现 `machine nodes status 403: Machine not found or disabled`，请在 XPanel「节点机器托管」中确认 `MACHINE_ID` 对应的机器存在且处于启用状态，并确认 `MACHINE_TOKEN` 是该机器当前的 Token。重置 Token 后，服务器上的 `/opt/xpanel-node/compose.yaml` 也要更新，再运行 `sudo docker compose up -d --force-recreate node`。同时确认 `API_HOST` 指向正确的 XPanel 面板根地址。不要把 Token 粘贴到公开日志或聊天中。
+
 凭据保存在 /opt/xpanel-node/compose.yaml，文件权限为 600。再次运行相同安装命令会复用该配置、拉取镜像并更新容器。
 
 需要使用 Xboard-Node sing-box 核心时，可把 Compose 配置中的 KERNEL_TYPE: xray 改成 KERNEL_TYPE: singbox，然后执行 sudo docker compose up -d。实际可用协议依所选核心及面板下发配置而定。
