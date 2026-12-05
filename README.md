@@ -12,7 +12,7 @@ curl -fsSL https://raw.githubusercontent.com/YesBug/XPanel-Node-Deploy/main/depl
 
 脚本会交互询问面板地址、托管机器 ID 和 Token、节点域名与 Cloudflare DNS API Token。Token 输入会隐藏。
 
-全新 Ubuntu 或 Debian 服务器上，如果尚未安装 Docker，脚本会通过 Docker 官方 APT 软件源安装 Docker Engine 与 Compose 插件。其他 Linux 发行版需预先安装 Docker Engine 和 Compose 插件。已安装 Docker 的服务器也需有 Compose 插件。
+在 Docker 官方安装文档当前列出的 Ubuntu 或 Debian 版本上，如果尚未安装 Docker，脚本会通过 Docker 官方 APT 软件源安装 Docker Engine 与 Compose 插件。其他 Linux 发行版及未列出的系统版本需预先安装 Docker Engine 和 Compose 插件。已安装 Docker 的服务器也需有 Compose 插件。
 
 ## 运行前准备
 
