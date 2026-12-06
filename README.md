@@ -24,6 +24,8 @@ curl -fsSL https://raw.githubusercontent.com/YesBug/XPanel-Node-Deploy/main/depl
 
 XPanel 面板需能被节点 VPS 访问。节点域名使用 Cloudflare DNS only。安装脚本默认配置 Xray 核心并维护 IPv4 A 记录。
 
+SixMS 使用私有修复镜像 `ghcr.io/yesbug/xpanel-node:reality-9bb5f14`，支持 AMD64 和 ARM64。先用有该包读取权限的账号执行 `sudo docker login ghcr.io`，在节点目录（默认 `/opt/xpanel-node`）的 `.env` 设置 `XPANEL_NODE_IMAGE=ghcr.io/yesbug/xpanel-node:reality-9bb5f14`，再运行安装命令。已有默认配置也可用这种方式更新。离线加载同名镜像后可用 `--configure-only` 生成配置，再执行 `docker compose up -d`。未指定镜像时使用公开的上游 Xboard-Node。上游 v1.13 在部分 Reality 目标站会出现握手记录超限。
+
 ## 部署后检查
 
 ```bash
